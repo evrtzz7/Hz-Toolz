@@ -35,7 +35,7 @@ class SampleView(ctx: Context) : View(ctx) {
         typeface = ctx.head()
     }
     private val chipBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.argb(165, 2, 12, 8)
+        color = Color.argb(165, 14, 12, 24)
     }
     private val clip = Path()
 

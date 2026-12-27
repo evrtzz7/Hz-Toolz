@@ -87,7 +87,7 @@ class MainActivity : Activity() {
 
         val titleBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         titleBox.add(tx("Hz-Toolz", 22f, Pal.TEXT, true).apply { letterSpacing = 0.16f })
-        titleBox.add(tx("OPEN SOURCE  //  v2.4.0", 9f, Pal.GREEN, true).apply {
+        titleBox.add(tx("OPEN SOURCE  //  v0.0.1", 9f, Pal.GREEN, true).apply {
             letterSpacing = 0.18f
         }, t = 2)
         header.add(titleBox, w = 0, weight = 1f, l = 12)
@@ -105,7 +105,7 @@ class MainActivity : Activity() {
             background = ChamferBg(
                 dp(20).toFloat(),
                 dp(1).toFloat(),
-                Color.argb(235, 8, 22, 16),
+                Color.argb(235, 20, 19, 30),
                 Pal.GREEN,
                 glowOn = true,
                 diag = true
@@ -272,7 +272,7 @@ class MainActivity : Activity() {
         val scrim = View(this).apply {
             background = GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
-                intArrayOf(Color.argb(242, 4, 10, 7), Color.argb(175, 4, 10, 7), Color.argb(40, 4, 10, 7))
+                intArrayOf(Color.argb(245, 16, 15, 24), Color.argb(190, 16, 15, 24), Color.argb(65, 20, 19, 30))
             )
         }
         cardFrame.addView(scrim, FrameLayout.LayoutParams(MATCH, MATCH))
@@ -298,10 +298,10 @@ class MainActivity : Activity() {
             badges.add(pill("DOWNSCALE · ${store.gameDownscale(pkg)}%"), w = WRAP, r = 6)
         }
         if (store.sensiOn) {
-            badges.add(pill("SENSI", Pal.CYAN, Color.argb(28, 56, 232, 255)), w = WRAP, r = 6)
+            badges.add(pill("SENSI", Pal.CYAN, Color.argb(28, 192, 162, 255)), w = WRAP, r = 6)
         }
         if (store.overlayOn) {
-            badges.add(pill("PAINEL", Pal.TEXT, Color.argb(24, 236, 253, 243)), w = WRAP)
+            badges.add(pill("PAINEL", Pal.TEXT, Color.argb(24, 245, 245, 250)), w = WRAP)
         }
         if (badges.childCount > 0) {
             body.add(badges, t = 10)
@@ -456,7 +456,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(14), dp(20), dp(10))
         }
-        box.add(tx("Hz-Toolz v2.4.0-oss", 15f, Pal.GREEN, true))
+        box.add(tx("Hz-Toolz v0.0.1", 15f, Pal.GREEN, true))
         box.add(
             tx("Projeto Open Source sob Licença MIT. Código limpo, sem gateways de pagamento, sem telemetria.", 12f, Pal.MUTED),
             t = 4, b = 12

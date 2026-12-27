@@ -83,7 +83,7 @@ class HexTile(
         path.lineTo(cx - r / 2f, cy + hh)
         path.close()
 
-        fill.color = if (lit) Color.argb(255, 118, 25, 19) else Pal.CARD2
+        fill.color = if (lit) Color.argb(255, 76, 46, 148) else Pal.CARD2
         c.drawPath(path, fill)
 
         ln.color = if (lit) Pal.RED else Pal.LINE2
