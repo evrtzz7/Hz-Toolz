@@ -1,84 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Hz-Toolz — Open Source Edition">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Hz-Toolz — Open Source Edition">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0A0A0D" />
       <stop offset="100%" stop-color="#14131E" />
     </linearGradient>
 
-    <linearGradient id="violetAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6F42C1" />
-      <stop offset="100%" stop-color="#C0A2FF" />
+    <linearGradient id="topLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6F42C1" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#C0A2FF" stop-opacity="1" />
+      <stop offset="100%" stop-color="#6F42C1" stop-opacity="0.25" />
     </linearGradient>
 
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9D6BFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#C0A2FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#9D6BFF" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="subtleGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#201D30" stroke-width="0.9" />
+    </pattern>
+
     <clipPath id="frame">
-      <rect x="0" y="0" width="1280" height="320" rx="18" ry="18" />
+      <rect x="0" y="0" width="1280" height="420" rx="22" ry="22" />
     </clipPath>
+
+    <style>
+      @keyframes pulseDot {
+        0%, 100% { r: 6px; opacity: 1; }
+        50% { r: 8px; opacity: 0.72; }
+      }
+      @keyframes pulseRing {
+        0% { r: 7px; opacity: 0.85; }
+        100% { r: 24px; opacity: 0; }
+      }
+      @keyframes sweep {
+        0% { transform: translateX(-460px); }
+        100% { transform: translateX(1480px); }
+      }
+      @keyframes stripeDrift {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(-20px); }
+      }
+      @keyframes bracketBreath {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(0.94); }
+      }
+      .dot-core { animation: pulseDot 2.1s ease-in-out infinite; }
+      .dot-ring { animation: pulseRing 2.1s ease-out infinite; }
+      .sweep-bar { animation: sweep 4.6s linear infinite; }
+      .stripe-a { animation: stripeDrift 7s ease-in-out infinite; }
+      .stripe-b { animation: stripeDrift 9s ease-in-out infinite reverse; }
+      .brackets { transform-box: fill-box; transform-origin: center; animation: bracketBreath 3.2s ease-in-out infinite; }
+    </style>
   </defs>
 
   <g clip-path="url(#frame)">
-    <!-- Solid matte dark carbon-green background -->
-    <rect width="1280" height="320" fill="url(#bg)" />
+    <rect width="1280" height="420" fill="url(#bg)" />
+    <rect width="1280" height="420" fill="url(#subtleGrid)" opacity="0.65" />
 
-    <!-- Subtle top violet hairline -->
-    <rect x="0" y="0" width="1280" height="4" fill="url(#violetAccent)" />
-
-    <!-- Architectural right-side geometric stripes (subtle, flat, no glow) -->
+    <!-- Animated diagonal stripes on the right -->
     <g fill="#9D6BFF">
-      <polygon points="970,320 1130,0 1190,0 1030,320" opacity="0.06" />
-      <polygon points="1065,320 1225,0 1265,0 1105,320" opacity="0.11" />
-      <polygon points="1145,320 1280,50 1280,145 1192,320" opacity="0.16" />
+      <polygon class="stripe-a" points="930,420 1120,0 1200,0 1010,420" opacity="0.08" />
+      <polygon class="stripe-b" points="1040,420 1230,0 1280,0 1090,420" opacity="0.14" />
+      <polygon points="1145,420 1280,100 1280,220 1195,420" opacity="0.20" />
     </g>
 
-    <!-- Subtle fine horizontal baseline rule above footer -->
-    <line x1="72" y1="242" x2="1208" y2="242" stroke="#2D293D" stroke-width="1" />
+    <!-- Soft moving light sweep -->
+    
 
-    <!-- Left minimal geometric mark: rounded frame with precision corner brackets & center dot -->
-    <g transform="translate(72, 76)">
-      <rect x="0" y="0" width="124" height="124" rx="22" fill="#14131E" stroke="#9D6BFF" stroke-width="2" />
-      <!-- Precision corner brackets -->
-      <g stroke="#C0A2FF" stroke-width="3.5" stroke-linecap="square" fill="none">
-        <path d="M 28 46 L 28 28 L 46 28" />
-        <path d="M 78 28 L 96 28 L 96 46" />
-        <path d="M 28 78 L 28 96 L 46 96" />
-        <path d="M 78 96 L 96 96 L 96 78" />
+    <!-- Top glowing hairline -->
+    <rect x="0" y="0" width="1280" height="5" fill="url(#topLine)" />
+
+    <!-- Subtle footer separator -->
+    <line x1="68" y1="322" x2="1212" y2="322" stroke="#2D293D" stroke-width="1.2" />
+
+    <!-- Left enlarged reticle/emblem mark -->
+    <g transform="translate(68, 92)">
+      <rect x="0" y="0" width="176" height="176" rx="30" fill="#14131E" stroke="#9D6BFF" stroke-width="3" />
+      <g class="brackets" stroke="#C0A2FF" stroke-width="5" stroke-linecap="square" fill="none">
+        <path d="M 38 66 L 38 38 L 66 38" />
+        <path d="M 110 38 L 138 38 L 138 66" />
+        <path d="M 38 110 L 38 138 L 66 138" />
+        <path d="M 110 138 L 138 138 L 138 110" />
       </g>
-      <!-- Minimalist reticle center -->
-      <g stroke="#F5F5FA" stroke-width="3" stroke-linecap="round">
-        <line x1="44" y1="62" x2="54" y2="62" />
-        <line x1="70" y1="62" x2="80" y2="62" />
-        <line x1="62" y1="44" x2="62" y2="54" />
-        <line x1="62" y1="70" x2="62" y2="80" />
+      <g stroke="#F5F5FA" stroke-width="4" stroke-linecap="round">
+        <line x1="62" y1="88" x2="77" y2="88" />
+        <line x1="99" y1="88" x2="114" y2="88" />
+        <line x1="88" y1="62" x2="88" y2="77" />
+        <line x1="88" y1="99" x2="88" y2="114" />
       </g>
-      <circle cx="62" cy="62" r="4.5" fill="#9D6BFF" />
+      <circle class="dot-ring" cx="88" cy="88" r="8" fill="none" stroke="#C0A2FF" stroke-width="2.5" />
+      <circle class="dot-core" cx="88" cy="88" r="6" fill="#9D6BFF" />
     </g>
 
-    <!-- Main typography block -->
-    <g transform="translate(232, 82)">
-      <text x="2" y="18" fill="#C0A2FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="2.4">OPEN SOURCE EDITION</text>
-
-      <text x="0" y="88" fill="#F5F5FA" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-1.8">HZ-<tspan fill="#9D6BFF">TOOLZ</tspan></text>
-
-      <text x="2" y="126" fill="#9E99B5" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">Ajustes gráficos, downscale, mira flutuante e painel FPS para Android.</text>
+    <!-- Main enlarged typography -->
+    <g transform="translate(284, 108)">
+      <text x="4" y="24" fill="#C0A2FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="4">OPEN SOURCE EDITION</text>
+      <text x="0" y="122" fill="#F5F5FA" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="108" font-weight="900" letter-spacing="-2.5">HZ-<tspan fill="#9D6BFF">TOOLZ</tspan></text>
+      <text x="4" y="172" fill="#B8B3CC" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">Ajustes gráficos, downscale, mira flutuante e FPS HUD no Android.</text>
     </g>
 
-    <!-- Clean bottom metadata row -->
-    <g transform="translate(72, 282)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" letter-spacing="0.8">
-      <circle cx="5" cy="-4.5" r="4" fill="#9D6BFF" />
-      <text x="20" y="0" fill="#DDD8EE">SHIZUKU / ROOT</text>
-
-      <text x="176" y="0" fill="#2D293D">/</text>
-      <text x="204" y="0" fill="#B8B3CC">ANDROID 8.0+</text>
-
-      <text x="352" y="0" fill="#2D293D">/</text>
-      <text x="380" y="0" fill="#B8B3CC">PIXEL LAB (ANGLE)</text>
-
-      <text x="574" y="0" fill="#2D293D">/</text>
-      <text x="602" y="0" fill="#B8B3CC">CMD GAME</text>
-
-      <text x="1136" y="0" text-anchor="end" fill="#C0A2FF">MIT LICENSE</text>
+    <!-- Footer metadata bar -->
+    <g transform="translate(68, 374)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600" letter-spacing="2">
+      <circle cx="8" cy="-6" r="5" fill="#9D6BFF" />
+      <text x="26" y="0" fill="#DDD8EE">SHIZUKU / ROOT</text>
+      <text x="218" y="0" fill="#4C2E94">/</text>
+      <text x="250" y="0" fill="#B8B3CC">ANDROID 8.0+</text>
+      <text x="424" y="0" fill="#4C2E94">/</text>
+      <text x="456" y="0" fill="#B8B3CC">PIXEL LAB (ANGLE)</text>
+      <text x="688" y="0" fill="#4C2E94">/</text>
+      <text x="720" y="0" fill="#B8B3CC">CMD GAME</text>
+      <text x="1144" y="0" text-anchor="end" fill="#C0A2FF">MIT LICENSE</text>
     </g>
-
-    <!-- Crisp outer 1px border -->
-    <rect x="0.5" y="0.5" width="1279" height="319" rx="18" ry="18" fill="none" stroke="#1E2F23" stroke-width="1" />
   </g>
 </svg>

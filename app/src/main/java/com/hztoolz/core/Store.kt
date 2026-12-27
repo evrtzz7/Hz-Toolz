@@ -39,6 +39,16 @@ class Store(ctx: Context) {
         get() = p.getBoolean("focus.bright", false)
         set(v) = p.edit().putBoolean("focus.bright", v).apply()
 
+    var holdBgApps: Boolean
+        get() = p.getBoolean("focus.holdbg", false)
+        set(v) = p.edit().putBoolean("focus.holdbg", v).apply()
+
+    fun lessStutter(pkg: String): Boolean = p.getBoolean("$pkg.tx.stutter", false)
+    fun setLessStutter(pkg: String, v: Boolean) = p.edit().putBoolean("$pkg.tx.stutter", v).apply()
+
+    fun separateGpuQueue(pkg: String): Boolean = p.getBoolean("$pkg.tx.gpuq", false)
+    fun setSeparateGpuQueue(pkg: String, v: Boolean) = p.edit().putBoolean("$pkg.tx.gpuq", v).apply()
+
     var hy: Int
         get() = p.getInt("hy", -1)
         set(v) = p.edit().putInt("hy", v).apply()
