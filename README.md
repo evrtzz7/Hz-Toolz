@@ -60,7 +60,7 @@
 
 - **HUD em tempo real:** FPS, uso de CPU, RAM disponível e temperatura da bateria, com modo mini HUD compacto opcional.
 - **Controles rápidos:** volume de mídia, brilho manual/automático e taxa de atualização (60 / 90 / 120 / 144 Hz, quando suportada pela tela).
-- **Mira flutuante:** 8 estilos vetoriais e suporte a imagens `PNG`, `WebP`, `JPG` ou `JPEG` com ajuste de tamanho, opacidade, cor e posição (`assets/crosshair/` ou `Android/data/com.gzitools/files/crosshair`).
+- **Mira flutuante:** 8 estilos vetoriais e suporte a imagens `PNG`, `WebP`, `JPG` ou `JPEG` com ajuste de tamanho, opacidade, cor e posição (`assets/crosshair/` ou `Android/data/com.hztoolz/files/crosshair`).
 - **Resolução e DPI:** presets de 75% e 85%, valores manuais e botão de restauração.
 - **Extras práticos:** atalho de limpeza de memória/cache e alça lateral posicionável à esquerda ou à direita.
 

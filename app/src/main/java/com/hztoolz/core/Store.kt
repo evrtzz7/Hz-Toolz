@@ -7,7 +7,7 @@ import android.content.SharedPreferences
  * Persistent SharedPreferences store for Hz-Toolz settings and per-game profiles.
  */
 class Store(ctx: Context) {
-    private val p: SharedPreferences = ctx.getSharedPreferences("gzi", Context.MODE_PRIVATE)
+    private val p: SharedPreferences = ctx.getSharedPreferences("hztoolz", Context.MODE_PRIVATE)
 
     var games: List<String>
         get() = (p.getString("games", "") ?: "")

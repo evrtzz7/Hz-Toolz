@@ -181,9 +181,9 @@ class OverlayService : Service() {
     private fun startFg() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel("gzi", "Hz-Toolz Painel", NotificationManager.IMPORTANCE_MIN)
+            NotificationChannel("hztoolz", "Hz-Toolz Painel", NotificationManager.IMPORTANCE_MIN)
         )
-        val n = Notification.Builder(this, "gzi")
+        val n = Notification.Builder(this, "hztoolz")
             .setSmallIcon(android.R.drawable.ic_menu_manage)
             .setContentTitle("Hz-Toolz")
             .setContentText("Painel flutuante ativo")

@@ -96,9 +96,9 @@
     <g transform="translate(248, 88)">
       <text x="2" y="20" fill="#C0A2FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" letter-spacing="2.8">OPEN SOURCE EDITION</text>
 
-      <text x="0" y="92" fill="#F4FBF6" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">GZI <tspan fill="#9D6BFF">TOOLS</tspan></text>
+      <text x="0" y="92" fill="#F5F5FA" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-2">HZ-<tspan fill="#9D6BFF">TOOLZ</tspan></text>
 
-      <text x="2" y="132" fill="#9BB0A2" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400">Ajustes gráficos, downscale, mira flutuante e FPS HUD no Android.</text>
+      <text x="2" y="132" fill="#9E99B5" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="400">Ajustes gráficos, downscale, mira flutuante e FPS HUD no Android.</text>
     </g>
 
     <!-- Footer metadata bar -->
@@ -106,16 +106,16 @@
       <circle cx="5" cy="-4.5" r="4" fill="#9D6BFF">
         <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite" />
       </circle>
-      <text x="20" y="0" fill="#DCECE1">SHIZUKU / ROOT</text>
+      <text x="20" y="0" fill="#DDD8EE">SHIZUKU / ROOT</text>
 
-      <text x="178" y="0" fill="#35523E">/</text>
-      <text x="206" y="0" fill="#A9C0B0">ANDROID 8.0+</text>
+      <text x="178" y="0" fill="#2D293D">/</text>
+      <text x="206" y="0" fill="#B8B3CC">ANDROID 8.0+</text>
 
-      <text x="356" y="0" fill="#35523E">/</text>
-      <text x="384" y="0" fill="#A9C0B0">PIXEL LAB (ANGLE)</text>
+      <text x="356" y="0" fill="#2D293D">/</text>
+      <text x="384" y="0" fill="#B8B3CC">PIXEL LAB (ANGLE)</text>
 
-      <text x="580" y="0" fill="#35523E">/</text>
-      <text x="608" y="0" fill="#A9C0B0">CMD GAME</text>
+      <text x="580" y="0" fill="#2D293D">/</text>
+      <text x="608" y="0" fill="#B8B3CC">CMD GAME</text>
 
       <text x="1128" y="0" text-anchor="end" fill="#C0A2FF">MIT LICENSE</text>
     </g>
