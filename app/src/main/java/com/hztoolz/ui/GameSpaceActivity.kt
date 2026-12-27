@@ -173,28 +173,6 @@ class GameSpaceActivity : Activity() {
         }
         rightCol.add(playBtn)
 
-        val playTopBtn = btn("▶  JOGAR $gameName", primary = true) {
-            if (store.dndOn && ShizukuShell.ready(this)) {
-                Thread { ShizukuShell.sh("cmd notification set_dnd on") }.start()
-            }
-            if (store.holdBgApps && ShizukuShell.ready(this)) {
-                Thread { ShizukuShell.sh("am kill-all") }.start()
-            }
-            if (store.overlayOn) {
-                try {
-                    val svc = Intent(this, OverlayService::class.java).putExtra("pkg", pkg)
-                    if (Build.VERSION.SDK_INT >= 26) startForegroundService(svc) else startService(svc)
-                } catch (_: Throwable) {}
-            }
-            val launch = packageManager.getLaunchIntentForPackage(pkg)
-            if (launch != null) {
-                startActivity(launch)
-            } else {
-                toast("Não foi possível abrir $gameName")
-            }
-        }
-        rightCol.add(playTopBtn)
-
         val cTex = card(accent = Engine.supported).apply {
             alpha = if (Engine.supported) 1f else 0.55f
             setOnClickListener {
@@ -947,6 +925,8 @@ class GameSpaceActivity : Activity() {
         val useSensi = store.sensiOn
         val sx = store.sensiX
         val sy = store.sensiY
+        val useDnd = store.dndOn
+        val useHoldBg = store.holdBgApps
 
         try {
             val intent = Intent(this, OverlayService::class.java)
@@ -963,6 +943,18 @@ class GameSpaceActivity : Activity() {
             }
             if (useSensi) {
                 Engine.applySensi(this, sx, sy)
+            }
+            if (useDnd) {
+                try {
+                    ShizukuShell.sh("cmd notification set_dnd on")
+                } catch (_: Exception) {
+                }
+            }
+            if (useHoldBg) {
+                try {
+                    ShizukuShell.sh("settings put global background_process_limit 1; am kill-all")
+                } catch (_: Exception) {
+                }
             }
             Engine.forceStop(pkg)
             try {
