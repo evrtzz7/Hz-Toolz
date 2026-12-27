@@ -27,6 +27,18 @@ class Store(ctx: Context) {
         get() = p.getBoolean("minihud", false)
         set(v) = p.edit().putBoolean("minihud", v).apply()
 
+    var dndOn: Boolean
+        get() = p.getBoolean("focus.dnd", false)
+        set(v) = p.edit().putBoolean("focus.dnd", v).apply()
+
+    var keepScreenOn: Boolean
+        get() = p.getBoolean("focus.keep", false)
+        set(v) = p.edit().putBoolean("focus.keep", v).apply()
+
+    var lockAutoBright: Boolean
+        get() = p.getBoolean("focus.bright", false)
+        set(v) = p.edit().putBoolean("focus.bright", v).apply()
+
     var hy: Int
         get() = p.getInt("hy", -1)
         set(v) = p.edit().putInt("hy", v).apply()

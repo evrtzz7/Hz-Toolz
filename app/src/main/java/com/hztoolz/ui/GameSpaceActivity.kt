@@ -246,6 +246,90 @@ class GameSpaceActivity : Activity() {
         miniRow.add(styledSwitch(store.miniHudOn) { store.miniHudOn = it }, w = WRAP)
         cMini.add(miniRow)
         rightCol.add(cMini, t = 10)
+
+        val cDnd = card(accent = true)
+        val dndRow = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val dndTxt = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        dndTxt.add(tx("Não Perturbe (Modo Foco)", 15f, Pal.TEXT, true))
+        dndTxt.add(
+            tx("Silencia notificações e chamadas enquanto joga (via Shizuku ou Root)", 11f, Pal.MUTED),
+            t = 3
+        )
+        dndRow.add(dndTxt, w = 0, weight = 1f, r = 10)
+        dndRow.add(styledSwitch(store.dndOn) { on ->
+            store.dndOn = on
+            if (!ShizukuShell.ready(this)) {
+                toast("Ative o Shizuku ou Root para controlar o Não Perturbe")
+                return@styledSwitch
+            }
+            Thread {
+                val cmd = if (on) "cmd notification set_dnd on" else "cmd notification set_dnd off"
+                ShizukuShell.sh(cmd)
+                runOnUiThread {
+                    toast(if (on) "Não Perturbe ativado" else "Não Perturbe desativado")
+                }
+            }.start()
+        }, w = WRAP)
+        cDnd.add(dndRow)
+        rightCol.add(cDnd, t = 10)
+
+        val cKeep = card(accent = false)
+        val keepRow = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val keepTxt = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        keepTxt.add(tx("Manter Tela Ligada", 15f, Pal.TEXT, true))
+        keepTxt.add(
+            tx("Impede que a tela apague durante as partidas ou ajustes", 11f, Pal.MUTED),
+            t = 3
+        )
+        keepRow.add(keepTxt, w = 0, weight = 1f, r = 10)
+        keepRow.add(styledSwitch(store.keepScreenOn) { on ->
+            store.keepScreenOn = on
+            if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            toast(if (on) "Tela travada ligada" else "Tempo normal da tela restaurado")
+        }, w = WRAP)
+        cKeep.add(keepRow)
+        rightCol.add(cKeep, t = 10)
+
+        val cBright = card(accent = false)
+        val brightRow = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        val brightTxt = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        brightTxt.add(tx("Travar Brilho Automático", 15f, Pal.TEXT, true))
+        brightTxt.add(
+            tx("Desativa o ajuste automático para não escurecer a tela no meio do jogo", 11f, Pal.MUTED),
+            t = 3
+        )
+        brightRow.add(brightTxt, w = 0, weight = 1f, r = 10)
+        brightRow.add(styledSwitch(store.lockAutoBright) { on ->
+            store.lockAutoBright = on
+            if (!ShizukuShell.ready(this)) {
+                toast("Ative o Shizuku ou Root para alterar o brilho automático")
+                return@styledSwitch
+            }
+            Thread {
+                val mode = if (on) "0" else "1"
+                ShizukuShell.sh("settings put system screen_brightness_mode $mode")
+                runOnUiThread {
+                    toast(if (on) "Brilho fixo ativado" else "Brilho automático restaurado")
+                }
+            }.start()
+        }, w = WRAP)
+        cBright.add(brightRow)
+        rightCol.add(cBright, t = 10)
+
+        val boostRamBtn = btn("LIMPAR APPS EM SEGUNDO PLANO (RAM)", primary = false) {
+            if (!ShizukuShell.ready(this)) {
+                toast("Ative o Shizuku ou Root primeiro")
+                return@btn
+            }
+            toast("Liberando memória em segundo plano...")
+            Thread {
+                ShizukuShell.sh("am kill-all")
+                runOnUiThread { toast("Apps em segundo plano finalizados") }
+            }.start()
+        }
+        rightCol.add(boostRamBtn, t = 10)
+
         val freeformBtn = btn("JOGAR EM JANELA LIVRE (FREEFORM)", primary = true) {
             if (!ShizukuShell.ready(this)) {
                 toast("Ative o Shizuku para abrir em janela livre")
